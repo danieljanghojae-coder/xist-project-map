@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STUDIO XIST — PROJECT MAP</title>
+<meta name="description" content="미디어아트 · 인터랙션 · 제품 · 영상 · 공간 · 전시 기획. STUDIO XIST의 작업 30개를 한 장의 지도에서 살펴보세요.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 78'%3E%3Crect width='78' height='78'/%3E%3Cpath fill='%23fff' d='M50 37.5 75.3 64H49l-6.8-8.1a60 60 0 0 1-5.2-7.2 80 80 0 0 1-5.7 7.4L24.5 64H0l25.2-26.5L0 14h27.3l5.4 6.6 5.2 7.4 4.7-6.6L48.4 14h24.2Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/f/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-mode="intro">
+<h1 class="vh">STUDIO XIST 프로젝트 맵</h1>
+<canvas id="gl" aria-label="프로젝트 30개가 놓인 아이소메트릭 지도. 키보드로는 INDEX 목록을 이용하세요."></canvas>
+<header>
+ <a id="logo" href="#" aria-label="XIST 처음으로"><svg viewBox="0 0 237.48 51.51" fill="#fff" aria-hidden="true"><path d="M49.97,23.46l25.37,26.55h-26.26l-6.86-8.15c-1.86-2.2-3.58-4.59-5.17-7.17-2.19,3.14-4.08,5.6-5.67,7.38l-6.76,7.94H0l25.2-26.55L0,0h27.29l5.37,6.6c1.72,2.06,3.48,4.52,5.27,7.38,1.79-2.67,3.35-4.87,4.68-6.6l5.77-7.38h24.17l-22.58,23.46Z"/><path d="M101.6,50.02h-21.68V0h21.68v50.02Z"/><path d="M148.25,16.02c-.07-1.48-.9-2.63-2.49-3.47-1.59-.83-3.78-1.25-6.57-1.25-4.77,0-7.16,1.02-7.16,3.05,0,.55.4,1.09,1.19,1.59s1.91.94,3.33,1.28c1.43.35,2.74.64,3.93.87s2.54.45,4.03.66c1.49.21,2.37.33,2.64.38,2.79.51,5.17.99,7.16,1.46,1.99.46,4.15,1.12,6.47,1.98,2.32.86,4.19,1.8,5.62,2.84,1.43,1.04,2.64,2.36,3.63,3.95,1,1.59,1.49,3.39,1.49,5.37,0,5.13-2.79,9.21-8.36,12.24-5.57,3.03-13.1,4.54-22.58,4.54s-17.67-1.58-23.38-4.75c-5.7-3.17-8.62-7.5-8.75-13h21.78c.33,4.25,4.01,6.38,11.04,6.38,2.72,0,4.87-.37,6.47-1.11s2.39-1.73,2.39-2.98c0-.79-.46-1.46-1.39-2.01-.86-.51-2.52-1.06-4.97-1.66-2.45-.6-5.35-1.24-8.7-1.91s-5.46-1.12-6.32-1.35c-2.85-.69-5.2-1.36-7.06-2.01-1.86-.65-3.65-1.49-5.37-2.53-1.72-1.04-3-2.31-3.83-3.81s-1.24-3.27-1.24-5.3c0-4.62,2.64-8.35,7.91-11.2,5.27-2.84,12.18-4.26,20.74-4.26,9.02,0,16.03,1.4,21.04,4.19,5.01,2.8,7.58,6.74,7.71,11.82h-20.39Z"/><path d="M237.48,13.59h-19.89v36.42h-21.68V13.59h-19.8V0h61.37v13.59Z"/></svg></a>
+ <nav><button id="map">MAP</button><button data-p="idx" aria-expanded="false">INDEX</button><button data-p="about" aria-expanded="false">ABOUT</button></nav>
+</header>
+<main id="d"></main>
+<div id="bot">
+ <div id="flt" role="group" aria-label="분류"></div>
+ <div class="zm"><span>드래그로 이동 · 휠로 확대 · 클릭해서 열기</span><button id="zout" aria-label="축소"><svg viewBox="0 0 14 14"><path d="M1 7h12"/></svg></button><button id="zin" aria-label="확대"><svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg></button><button id="zh" aria-label="전체 보기"><svg viewBox="0 0 14 14"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/></svg></button></div>
+</div>
+<div id="lab" aria-live="polite"></div>
+<div id="hud" aria-hidden="true"></div>
+<button id="skip">건너뛰기</button>
+<aside id="idx" class="panel" aria-label="작업 목록"><button class="x" aria-label="닫기"><svg viewBox="0 0 18 18"><path d="M2 2l14 14M16 2 2 16"/></svg></button><h2>INDEX</h2><div class="list"></div></aside>
+<aside id="about" class="panel" aria-label="스튜디오 소개"><button class="x" aria-label="닫기"><svg viewBox="0 0 18 18"><path d="M2 2l14 14M16 2 2 16"/></svg></button><h2>X + EXIST</h2><p>엑시스트는 건축과 프로그래밍, 사운드 디자인을 바탕으로 사람의 움직임과 목소리에 반응하는 작품과 공간을 만듭니다.</p><p class="e" lang="en">STUDIO XIST combines architecture, programming and sound design to create spaces that respond to movement and voice.</p><div class="f"><span>Architecture</span><span>Programming</span><span>Sound Design</span></div><a href="https://www.instagram.com/teamxist" target="_blank" rel="noopener">Instagram @teamxist</a></aside>
+<div id="lb" role="dialog" aria-label="이미지 크게 보기"><img alt=""><div><button data-v="-1">이전</button><span></span><button data-v="1">다음</button><button data-v="0">닫기</button></div></div>
+<div id="msg" role="status"></div>
+<div id="load"><svg viewBox="0 0 237.48 51.51" fill="#fff" aria-hidden="true"><path d="M49.97,23.46l25.37,26.55h-26.26l-6.86-8.15c-1.86-2.2-3.58-4.59-5.17-7.17-2.19,3.14-4.08,5.6-5.67,7.38l-6.76,7.94H0l25.2-26.55L0,0h27.29l5.37,6.6c1.72,2.06,3.48,4.52,5.27,7.38,1.79-2.67,3.35-4.87,4.68-6.6l5.77-7.38h24.17l-22.58,23.46Z"/><path d="M101.6,50.02h-21.68V0h21.68v50.02Z"/><path d="M148.25,16.02c-.07-1.48-.9-2.63-2.49-3.47-1.59-.83-3.78-1.25-6.57-1.25-4.77,0-7.16,1.02-7.16,3.05,0,.55.4,1.09,1.19,1.59s1.91.94,3.33,1.28c1.43.35,2.74.64,3.93.87s2.54.45,4.03.66c1.49.21,2.37.33,2.64.38,2.79.51,5.17.99,7.16,1.46,1.99.46,4.15,1.12,6.47,1.98,2.32.86,4.19,1.8,5.62,2.84,1.43,1.04,2.64,2.36,3.63,3.95,1,1.59,1.49,3.39,1.49,5.37,0,5.13-2.79,9.21-8.36,12.24-5.57,3.03-13.1,4.54-22.58,4.54s-17.67-1.58-23.38-4.75c-5.7-3.17-8.62-7.5-8.75-13h21.78c.33,4.25,4.01,6.38,11.04,6.38,2.72,0,4.87-.37,6.47-1.11s2.39-1.73,2.39-2.98c0-.79-.46-1.46-1.39-2.01-.86-.51-2.52-1.06-4.97-1.66-2.45-.6-5.35-1.24-8.7-1.91s-5.46-1.12-6.32-1.35c-2.85-.69-5.2-1.36-7.06-2.01-1.86-.65-3.65-1.49-5.37-2.53-1.72-1.04-3-2.31-3.83-3.81s-1.24-3.27-1.24-5.3c0-4.62,2.64-8.35,7.91-11.2,5.27-2.84,12.18-4.26,20.74-4.26,9.02,0,16.03,1.4,21.04,4.19,5.01,2.8,7.58,6.74,7.71,11.82h-20.39Z"/><path d="M237.48,13.59h-19.89v36.42h-21.68V13.59h-19.8V0h61.37v13.59Z"/></svg><u><i></i></u></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
